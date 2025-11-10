@@ -1,20 +1,76 @@
-import React from "react";
+import React, { use } from "react";
 import regisgerImage from "../assets/register.jpg";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { FaHome } from "react-icons/fa";
+import AuthContext from "../components/AuthContext";
+import Swal from "sweetalert2";
 
 const Register = () => {
+  const navigate = useNavigate();
+  const { createUser, googleLogin } = use(AuthContext);
+
+  // EP REGISTER
+  const handleRegister = (e) => {
+    e.preventDefault();
+    const displayName = e.target.name.value;
+    const photoURL = e.target.photo.value;
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+
+    console.log({
+      displayName,
+      photoURL,
+      email,
+      password,
+    });
+
+    createUser(email, password)
+      .then((result) => {
+        console.log(result.user);
+        Swal.fire({
+          title: "User Created Successfully",
+          icon: "success",
+          draggable: false,
+        });
+        navigate("/");
+      })
+      .catch((error) => {
+        console.log(error);
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: `${error.code}`,
+        });
+      });
+  };
+
+  // GOOGLE LOGIN
+  const handleGoogleLogin = () => {
+    googleLogin()
+      .then((result) => {
+        console.log(result.user);
+        navigate('/')
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   return (
-    <div className="border md:grid grid-cols-12">
+    <div className=" md:grid grid-cols-12">
       {/* IMAGE LEFT */}
       <div className="col-span-9">
-        <img className="w-full max-h-screen" src={regisgerImage} alt="" />
+        <img
+          className="w-full object-cover md:h-screen"
+          src={regisgerImage}
+          alt=""
+        />
       </div>
 
       {/* LOGIN FORM RIGHT */}
       <div className="col-span-3 flex flex-col justify-center">
         <div className="w-full p-10 bg-white">
-          <form>
+          <form onSubmit={handleRegister}>
             <fieldset className="fieldset">
               {/* NAME */}
               <label className="label">Name</label>
@@ -61,7 +117,10 @@ const Register = () => {
           </form>
 
           {/* Google */}
-          <button className="btn w-full bg-white text-black border-secondary mt-1">
+          <button
+            onClick={handleGoogleLogin}
+            className="btn w-full bg-white text-black border-secondary mt-1"
+          >
             <svg
               aria-label="Google logo"
               width="16"

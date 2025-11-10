@@ -1,7 +1,20 @@
 import { Link, NavLink } from "react-router";
 import AuthContext from "./AuthContext";
+import { use } from "react";
 
 const Navbar = () => {
+  const { user, signOutUser, loadingUser } = use(AuthContext);
+
+  const handleSignOut = () => {
+    signOutUser()
+      .then(() => {
+        console.log("signout successful");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   const links = (
     <>
       <li className=" font-semibold">
@@ -62,46 +75,61 @@ const Navbar = () => {
         </div>
 
         <div className="navbar-end space-x-5">
-          {/* LOGIN REGISTER LOGOUT BUTTON */}
           <div className="flex gap-4 items-center">
             <ul className="lg:flex gap-4 items-center hidden">{links}</ul>
-
-            <div className="flex gap-2 md:gap-4">
-              <NavLink to="/login">
-                <button className="btn p-3 hover:bg-secondary rounded-3xl md:p-6  border-none btn-primary ">
-                  Login
-                </button>
-              </NavLink>
-              <NavLink to="/register">
-                <button className="btn p-3 hover:bg-secondary  rounded-3xl md:p-6  border-none btn-primary ">
-                  Register
-                </button>
-              </NavLink>
-            </div>
           </div>
 
-          {/* NAVBAR  PROFILE */}
-          <div className="dropdown dropdown-end border-2 border-primary rounded-full mr-4 hidden ">
-            <div
-              tabIndex={0}
-              role="button"
-              className="btn btn-ghost btn-circle avatar"
-            >
-              <div className="w-10 rounded-full">
-                <img
-                  alt="Tailwind CSS Navbar component"
-                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-                />
+          <div>
+            {loadingUser ? (
+              <span className="loading loading-dots loading-md text-secondary mx-5"></span>
+            ) : (
+              <div>
+                {user ? (
+                  <div>
+                    {/* NAVBAR  PROFILE */}
+                    <div
+                      className={`dropdown dropdown-end border-2 border-primary rounded-full mr-4 ${
+                        !user && "hidden"
+                      }`}
+                    >
+                      <div
+                        tabIndex={0}
+                        role="button"
+                        className="btn btn-ghost btn-circle avatar"
+                      >
+                        <div className="w-10 rounded-full">
+                          <img alt="User Avatar" src={user?.photoURL} />
+                        </div>
+                      </div>
+                      <ul
+                        tabIndex="-1"
+                        className="menu menu-sm dropdown-content bg-primary text-white font-semibold rounded-box z-1 mt-3 w-52 p-2 shadow"
+                      >
+                        <li>
+                          <button onClick={handleSignOut}>Logout</button>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    {/* LOGIN REGISTER LOGOUT BUTTON */}
+                    <div className={`flex gap-2 md:gap-4 ${user && "hidden"}`}>
+                      <NavLink to="/login">
+                        <button className="btn p-3 hover:bg-secondary rounded-3xl md:p-6  border-none btn-primary ">
+                          Login
+                        </button>
+                      </NavLink>
+                      <NavLink to="/register">
+                        <button className="btn p-3 hover:bg-secondary  rounded-3xl md:p-6  border-none btn-primary ">
+                          Register
+                        </button>
+                      </NavLink>
+                    </div>
+                  </div>
+                )}
               </div>
-            </div>
-            <ul
-              tabIndex="-1"
-              className="menu menu-sm dropdown-content bg-primary text-white font-semibold rounded-box z-1 mt-3 w-52 p-2 shadow"
-            >
-              <li>
-                <button>Logout</button>
-              </li>
-            </ul>
+            )}
           </div>
         </div>
       </div>

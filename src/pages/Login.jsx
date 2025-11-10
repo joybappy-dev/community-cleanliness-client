@@ -5,10 +5,10 @@ import { FaHome } from "react-icons/fa";
 
 const Login = () => {
   return (
-    <div className="border md:grid grid-cols-12">
+    <div className=" md:grid grid-cols-12">
       {/* IMAGE LEFT */}
       <div className="col-span-9">
-        <img className="w-full max-h-screen" src={logiImage} alt="" />
+        <img className="w-full md:h-screen object-cover" src={logiImage} alt="" />
       </div>
 
       {/* LOGIN FORM RIGHT */}
