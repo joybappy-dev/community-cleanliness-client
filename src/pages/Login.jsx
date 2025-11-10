@@ -5,7 +5,7 @@ import { FaHome } from "react-icons/fa";
 
 const Login = () => {
   return (
-    <div className="border grid grid-cols-12">
+    <div className="border md:grid grid-cols-12">
       {/* IMAGE LEFT */}
       <div className="col-span-9">
         <img className="w-full max-h-screen" src={logiImage} alt="" />
@@ -72,6 +72,15 @@ const Login = () => {
             </svg>
             Login with Google
           </button>
+
+          <p className="text-sm mt-1">
+            Don't have an account?{" "}
+            <span>
+              <Link to='/register' className="text-primary hover:text-secondary font-semibold">
+                Register
+              </Link>
+            </span>
+          </p>
         </div>
 
         <div className="flex justify-center mt-20">
