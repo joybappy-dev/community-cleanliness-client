@@ -1,51 +1,110 @@
-import React from 'react';
+import React from "react";
+import { NavLink } from "react-router";
 
 const Navbar = () => {
-    return (
-        <div>
-            <div className="navbar bg-base-100 shadow-sm">
-  <div className="navbar-start">
-    <div className="dropdown">
-      <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
-      </div>
-      <ul
-        tabIndex="-1"
-        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-        <li><a>Item 1</a></li>
-        <li>
-          <a>Parent</a>
-          <ul className="p-2">
-            <li><a>Submenu 1</a></li>
-            <li><a>Submenu 2</a></li>
-          </ul>
-        </li>
-        <li><a>Item 3</a></li>
-      </ul>
-    </div>
-    <a className="btn btn-ghost text-xl">daisyUI</a>
-  </div>
-  <div className="navbar-center hidden lg:flex">
-    <ul className="menu menu-horizontal px-1">
-      <li><a>Item 1</a></li>
-      <li>
-        <details>
-          <summary>Parent</summary>
-          <ul className="p-2">
-            <li><a>Submenu 1</a></li>
-            <li><a>Submenu 2</a></li>
-          </ul>
-        </details>
+  const links = (
+    <>
+      <li className=" font-semibold">
+        <NavLink>Home</NavLink>
       </li>
-      <li><a>Item 3</a></li>
-    </ul>
-  </div>
-  <div className="navbar-end">
-    <a className="btn">Button</a>
-  </div>
-</div>
+      <li className=" font-semibold">
+        <NavLink>All Issue</NavLink>
+      </li>
+      <li className=" font-semibold">
+        <NavLink>Add Issue</NavLink>
+      </li>
+      <li className=" font-semibold">
+        <NavLink>My Issue</NavLink>
+      </li>
+      <li className="font-semibold ">
+        <NavLink>My Contribution</NavLink>
+      </li>
+    </>
+  );
+  return (
+    <div>
+      <div className="navbar md:px-5 pr-0">
+        <div className="navbar-start flex items-center gap-1">
+          <div className="dropdown">
+            <div
+              tabIndex={0}
+              role="button"
+              className="btn btn-ghost lg:hidden p-2"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5 text-primary"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M4 6h16M4 12h8m-8 6h16"
+                />
+              </svg>
+            </div>
+            <ul
+              tabIndex="-1"
+              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            >
+              {links}
+            </ul>
+          </div>
+
+          <a className="btn btn-ghost md:text-4xl text-3xl text-primary normal-case p-0 md:pl-2">
+            FixMyCity
+          </a>
         </div>
-    );
+
+        <div className="navbar-end space-x-5">
+          {/* LOGIN REGISTER LOGOUT BUTTON */}
+          <div className="flex gap-4 items-center">
+            <ul className="lg:flex gap-4 items-center hidden">{links}</ul>
+
+            <div className="flex gap-2 md:gap-4">
+              <NavLink to="/login">
+                <button className="btn p-3  md:rounded-4xl rounded-3xl  border-none btn-primary ">
+                  Login
+                </button>
+              </NavLink>
+              <NavLink to="/register">
+                <button className="btn p-3   md:rounded-4xl rounded-3xl  border-none btn-primary ">
+                  Register
+                </button>
+              </NavLink>
+            </div>
+          </div>
+
+          {/* NAVBAR  PROFILE */}
+          <div className="dropdown dropdown-end hidden ">
+            <div
+              tabIndex={0}
+              role="button"
+              className="btn btn-ghost btn-circle avatar"
+            >
+              <div className="w-10 rounded-full">
+                <img
+                  alt="Tailwind CSS Navbar component"
+                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                />
+              </div>
+            </div>
+            <ul
+              tabIndex="-1"
+              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            >
+              <li>
+                <a>Logout</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default Navbar;
