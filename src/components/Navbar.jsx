@@ -1,29 +1,29 @@
 import React from "react";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 
 const Navbar = () => {
   const links = (
     <>
       <li className=" font-semibold">
-        <NavLink>Home</NavLink>
+        <NavLink to="/">Home</NavLink>
       </li>
       <li className=" font-semibold">
-        <NavLink>All Issue</NavLink>
+        <NavLink to="all-issue">All Issue</NavLink>
       </li>
       <li className=" font-semibold">
-        <NavLink>Add Issue</NavLink>
+        <NavLink to="add-issue">Add Issue</NavLink>
       </li>
       <li className=" font-semibold">
-        <NavLink>My Issue</NavLink>
+        <NavLink to="my-issue">My Issue</NavLink>
       </li>
       <li className="font-semibold ">
-        <NavLink>My Contribution</NavLink>
+        <NavLink to="my-contribution">My Contribution</NavLink>
       </li>
     </>
   );
   return (
     <div>
-      <div className="navbar md:px-5 pr-0">
+      <div className="navbar md:px-5 pr-0 py-5 border-b-2 border-primary rounded-4xl">
         <div className="navbar-start flex items-center gap-1">
           <div className="dropdown">
             <div
@@ -54,9 +54,11 @@ const Navbar = () => {
             </ul>
           </div>
 
-          <a className="btn btn-ghost md:text-4xl text-3xl text-primary normal-case p-0 md:pl-2">
-            FixMyCity
-          </a>
+          <Link to="/">
+            <button className="btn btn-ghost md:text-4xl text-3xl text-primary normal-case p-0 md:pl-2">
+              FixMyCity
+            </button>
+          </Link>
         </div>
 
         <div className="navbar-end space-x-5">
@@ -79,7 +81,7 @@ const Navbar = () => {
           </div>
 
           {/* NAVBAR  PROFILE */}
-          <div className="dropdown dropdown-end hidden ">
+          <div className="dropdown dropdown-end border-2 border-primary rounded-full mr-4 hidden ">
             <div
               tabIndex={0}
               role="button"
@@ -94,10 +96,10 @@ const Navbar = () => {
             </div>
             <ul
               tabIndex="-1"
-              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+              className="menu menu-sm dropdown-content bg-primary text-white font-semibold rounded-box z-1 mt-3 w-52 p-2 shadow"
             >
               <li>
-                <a>Logout</a>
+                <button>Logout</button>
               </li>
             </ul>
           </div>

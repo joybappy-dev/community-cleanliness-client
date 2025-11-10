@@ -3,6 +3,10 @@ import RootLayout from "../layouts/RootLayout";
 import Home from "../pages/Home";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
+import All_Issue from "../pages/All_Issue";
+import Add_Issue from "../pages/Add_Issue";
+import My_Issue from "../pages/My_Issue";
+import MyContribution from "../pages/MyContribution";
 
 const router = createBrowserRouter([
   {
@@ -20,6 +24,23 @@ const router = createBrowserRouter([
       {
         path: "register",
         Component: Register,
+      },
+
+      {
+        path: "all-issue",
+        Component: All_Issue,
+      },
+      {
+        path: "add-issue",
+        Component: Add_Issue,
+      },
+      {
+        path: "my-issue",
+        Component: My_Issue,
+      },
+      {
+        path: "my-contribution",
+        Component: MyContribution,
       },
     ],
   },
