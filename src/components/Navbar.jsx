@@ -1,5 +1,5 @@
-import React from "react";
 import { Link, NavLink } from "react-router";
+import AuthContext from "./AuthContext";
 
 const Navbar = () => {
   const links = (
@@ -23,7 +23,7 @@ const Navbar = () => {
   );
   return (
     <div>
-      <div className="navbar md:px-5 pr-0 py-5 border-b-2 border-primary rounded-4xl">
+      <div className="navbar md:px-5 pr-0 py-5">
         <div className="navbar-start flex items-center gap-1">
           <div className="dropdown">
             <div
@@ -68,12 +68,12 @@ const Navbar = () => {
 
             <div className="flex gap-2 md:gap-4">
               <NavLink to="/login">
-                <button className="btn p-3  md:rounded-4xl rounded-3xl  border-none btn-primary ">
+                <button className="btn p-3 hover:bg-secondary rounded-3xl md:p-6  border-none btn-primary ">
                   Login
                 </button>
               </NavLink>
               <NavLink to="/register">
-                <button className="btn p-3   md:rounded-4xl rounded-3xl  border-none btn-primary ">
+                <button className="btn p-3 hover:bg-secondary  rounded-3xl md:p-6  border-none btn-primary ">
                   Register
                 </button>
               </NavLink>

@@ -17,14 +17,6 @@ const router = createBrowserRouter([
         index: true,
         Component: Home,
       },
-      {
-        path: "login",
-        Component: Login,
-      },
-      {
-        path: "register",
-        Component: Register,
-      },
 
       {
         path: "all-issue",
@@ -43,6 +35,17 @@ const router = createBrowserRouter([
         Component: MyContribution,
       },
     ],
+
+    
+  },
+
+  {
+    path: "login",
+    Component: Login,
+  },
+  {
+    path: "register",
+    Component: Register,
   },
 ]);
 

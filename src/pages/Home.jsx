@@ -19,7 +19,7 @@ const Home = () => {
       <h2 className="text-3xl md:text-4xl font-bold text-primary text-center my-10">
         Join <br /> The <span className="text-secondary">Clean Movement</span>
       </h2>
-      <div className=" carousel w-full max-h-[300px] md:max-h-[500px] rounded-xl">
+      <div className=" carousel w-full max-h-[300px] md:max-h-[500px] rounded-">
         <Swiper
           autoplay={{ delay: 3000 }}
           loop={true}
