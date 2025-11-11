@@ -6,7 +6,7 @@
 @plugin "daisyui/theme" {
   default: true;
   --color-primary: #1b5e20;
-  --color-secondary: #2a9531;
+  --color-secondary: #2dcc37;
 }
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
@@ -15,5 +15,5 @@ body {
 }
 
 a.active {
-  color: #2a9531;
+  color: #2dcc37;
 }

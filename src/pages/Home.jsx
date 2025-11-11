@@ -12,13 +12,16 @@ import { Autoplay, Pagination } from "swiper/modules";
 import waterlogging from "../assets/jashore_waterlogging.jpg";
 import garbage from "../assets/waste-excavator-bangladesh.jpg";
 import cleaning from "../assets/cleaning.jpg";
+import LatestIssueCards from "../components/LatestIssueCards";
+import ReportByCategory from "../components/ReportByCategory";
 
 const Home = () => {
   return (
-    <div className="max-w-7xl mx-auto mb-10">
+    <div className="max-w-7xl mx-auto mb-10 p-2">
       <h2 className="text-3xl md:text-4xl font-bold text-primary text-center my-10">
         Join <br /> The <span className="text-secondary">Clean Movement</span>
       </h2>
+      {/* Swiper Carousel */}
       <div className=" carousel w-full max-h-[300px] md:max-h-[500px] rounded-">
         <Swiper
           autoplay={{ delay: 3000 }}
@@ -45,6 +48,19 @@ const Home = () => {
           </SwiperSlide>
         </Swiper>
       </div>
+
+      {/* REPORT BY CATEGORY */}
+      <section className="report-category bg-base-200 mt-32 p-4 md:p-10 rounded-xl">
+        <h2 className="text-3xl md:text-4xl font-bold text-primary text-center mb-10">
+          Report By <span className="text-secondary">Category</span>
+        </h2>
+        <ReportByCategory></ReportByCategory>
+      </section>
+
+      {/* LATEST ISSUES */}
+      <section className="latest-issues hidden">
+        <LatestIssueCards></LatestIssueCards>
+      </section>
     </div>
   );
 };

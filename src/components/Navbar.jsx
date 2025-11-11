@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router";
 import AuthContext from "./AuthContext";
 import { use } from "react";
+import Swal from "sweetalert2";
 
 const Navbar = () => {
   const { user, signOutUser, loadingUser } = use(AuthContext);
@@ -9,9 +10,19 @@ const Navbar = () => {
     signOutUser()
       .then(() => {
         console.log("signout successful");
+        Swal.fire({
+          title: "Logged Out Successfully",
+          icon: "success",
+          draggable: false,
+        });
       })
       .catch((error) => {
         console.log(error);
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: `${error.code}`,
+        });
       });
   };
 
@@ -114,7 +125,7 @@ const Navbar = () => {
                 ) : (
                   <div>
                     {/* LOGIN REGISTER LOGOUT BUTTON */}
-                    <div className={`flex gap-2 md:gap-4 ${user && "hidden"}`}>
+                    <div className="flex gap-2 md:gap-4 mr-4">
                       <NavLink to="/login">
                         <button className="btn p-3 hover:bg-secondary rounded-3xl md:p-6  border-none btn-primary ">
                           Login

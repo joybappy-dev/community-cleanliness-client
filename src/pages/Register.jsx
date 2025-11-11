@@ -25,8 +25,7 @@ const Register = () => {
     });
 
     createUser(email, password)
-      .then((result) => {
-        console.log(result.user);
+      .then(() => {
         Swal.fire({
           title: "User Created Successfully",
           icon: "success",
@@ -35,7 +34,6 @@ const Register = () => {
         navigate("/");
       })
       .catch((error) => {
-        console.log(error);
         Swal.fire({
           icon: "error",
           title: "Oops...",
@@ -47,12 +45,20 @@ const Register = () => {
   // GOOGLE LOGIN
   const handleGoogleLogin = () => {
     googleLogin()
-      .then((result) => {
-        console.log(result.user);
-        navigate('/')
+      .then(() => {
+        Swal.fire({
+          title: "Logged in Successfully",
+          icon: "success",
+          draggable: false,
+        });
+        navigate("/");
       })
       .catch((error) => {
-        console.log(error);
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: `${error.code}`,
+        });
       });
   };
 
@@ -164,7 +170,7 @@ const Register = () => {
           </p>
         </div>
 
-        <div className="flex justify-center mt-20">
+        <div className="flex justify-center mt-0">
           {/* HOME BUTTON */}
           <Link to="/">
             <button className="btn btn-primary">

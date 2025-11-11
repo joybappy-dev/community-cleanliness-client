@@ -1,14 +1,43 @@
-import React from "react";
+import React, { use } from "react";
 import logiImage from "../assets/loginImage.jpg";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { FaHome } from "react-icons/fa";
+import Swal from "sweetalert2";
+import AuthContext from "../components/AuthContext";
 
 const Login = () => {
+  const { googleLogin } = use(AuthContext);
+  const navigate = useNavigate();
+
+  // GOOGLE LOGIN
+  const handleGoogleLogin = () => {
+    googleLogin()
+      .then(() => {
+        Swal.fire({
+          title: "Logged in Successfully",
+          icon: "success",
+          draggable: false,
+        });
+        navigate("/");
+      })
+      .catch((error) => {
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: `${error.code}`,
+        });
+      });
+  };
+
   return (
     <div className=" md:grid grid-cols-12">
       {/* IMAGE LEFT */}
       <div className="col-span-9">
-        <img className="w-full md:h-screen object-cover" src={logiImage} alt="" />
+        <img
+          className="w-full md:h-screen object-cover"
+          src={logiImage}
+          alt=""
+        />
       </div>
 
       {/* LOGIN FORM RIGHT */}
@@ -42,7 +71,10 @@ const Login = () => {
           </form>
 
           {/* Google */}
-          <button className="btn w-full bg-white text-black border-secondary mt-1">
+          <button
+            onClick={handleGoogleLogin}
+            className="btn w-full bg-white text-black border-secondary mt-1"
+          >
             <svg
               aria-label="Google logo"
               width="16"
@@ -76,14 +108,17 @@ const Login = () => {
           <p className="text-sm mt-1">
             Don't have an account?{" "}
             <span>
-              <Link to='/register' className="text-primary hover:text-secondary font-semibold">
+              <Link
+                to="/register"
+                className="text-primary hover:text-secondary font-semibold"
+              >
                 Register
               </Link>
             </span>
           </p>
         </div>
 
-        <div className="flex justify-center mt-20">
+        <div className="flex justify-center">
           {/* HOME BUTTON */}
           <Link to="/">
             <button className="btn btn-primary">
