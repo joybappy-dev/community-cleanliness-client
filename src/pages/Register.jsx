@@ -113,10 +113,6 @@ const Register = () => {
                 name="password"
               />
 
-              <div>
-                <a className="link link-hover">Forgot password?</a>
-              </div>
-
               {/* LOGIN BUTTON */}
               <button className="btn btn-primary mt-4 ">Register</button>
             </fieldset>

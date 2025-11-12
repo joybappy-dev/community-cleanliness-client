@@ -37,9 +37,7 @@ const AuthProvider = ({ children }) => {
     const unsubscribe = onAuthStateChanged(auth, (curremtUser) => {
       setLoadingUser(true);
       setUser(curremtUser);
-      setTimeout(() => {
-        setLoadingUser(false);
-      }, 3000);
+      setLoadingUser(false);
     });
     return () => unsubscribe();
   }, []);

@@ -7,8 +7,11 @@ const PrivateRoute = ({ children }) => {
 
   if (loadingUser) {
     return (
-      <div className="flex justify-center items-center">
-        <span className="loading loading-dots loading-xl text-secondary "></span>
+      <div
+        className="flex justify-center items-center min-h-[calc(100vh-300px)]
+      "
+      >
+        <span className="loading loading-dots loading-xl  text-secondary "></span>
       </div>
     );
   }
