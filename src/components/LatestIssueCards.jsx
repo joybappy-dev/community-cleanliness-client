@@ -13,8 +13,8 @@ const LatestIssueCards = () => {
   }, []);
   return (
     <div>
-      <h2 className="text-4xl text-primary text-center">Latest Issues</h2>
-      <div>
+     
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {latestIssues.map((issue) => (
           <LatestIssueCard key={issue?._id} issue={issue}></LatestIssueCard>
         ))}
