@@ -1,10 +1,11 @@
 import React from "react";
+import { Link } from "react-router";
 
 const LatestIssueCard = ({ issue }) => {
   const { description, location, title, category, date } = issue;
   return (
     <div>
-      <div className="card border border-gray-200 shadow-sm flex flex-col h-full bg-white hover:shadow-md transition-shadow duration-300">
+      <div className="card  border border-gray-200 shadow-sm flex flex-col h-full bg-white hover:shadow-md transition-shadow duration-300">
         {/* Image */}
         <figure className="h-56 w-full overflow-hidden rounded-t-xl">
           <img
@@ -25,22 +26,28 @@ const LatestIssueCard = ({ issue }) => {
           </p>
 
           {/* Meta Info */}
-          <div className="flex flex-wrap gap-2 mt-4 text-sm text-gray-700">
-            <span className="px-2 py-0.5 border border-gray-300 rounded-md bg-gray-50">
-              {location}
-            </span>
-            <span className="px-2 py-0.5 border border-gray-300 rounded-md bg-gray-50">
+          <div className="mt-4 text-sm text-gray-700">
+            <span className="px-2 py-0.5 border border-gray-300  rounded-md bg-gray-200">
               {category}
-            </span>
-            <span className="px-2 py-0.5 border border-gray-300 rounded-md bg-gray-50">
-              {date}
-            </span>
+            </span>{" "}
+            <br />
+            <br />
+            <div className="flex flex-wrap gap-2">
+              <span className="px-2 py-0.5 border border-gray-300 rounded-md bg-gray-50">
+                {location}
+              </span>
+              <span className="px-2 py-0.5 border border-gray-300 rounded-md bg-gray-50">
+                {date}
+              </span>
+            </div>
           </div>
 
-          {/* Button */}
-          <button className="btn mt-4 bg-primary text-white hover:bg-secondary w-full">
-            See Details
-          </button>
+          <Link to="/issue-details">
+            {/* Button */}
+            <button className="btn mt-4 bg-primary text-white hover:bg-secondary w-full">
+              See Details
+            </button>
+          </Link>
         </div>
       </div>
     </div>

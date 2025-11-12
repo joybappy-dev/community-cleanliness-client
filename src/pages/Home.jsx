@@ -50,7 +50,7 @@ const Home = () => {
       </div>
 
       {/* REPORT BY CATEGORY */}
-      <section className="report-category bg-base-200 mt-32 md:p-10 rounded-xl">
+      <section className="report-category bg-base-200 mt-32 md:p-10 pt-5 rounded-xl">
         <h2 className="text-3xl md:text-4xl font-bold text-primary text-center mb-10">
           Report By <span className="text-secondary">Category</span>
         </h2>
@@ -60,7 +60,7 @@ const Home = () => {
       {/* LATEST ISSUES */}
       <section className="latest-issues mt-32 ">
         <h2 className="text-3xl md:text-4xl font-bold text-primary text-center mb-10 md:mb-20">
-          Latest <span className="text-secondary">Issues</span>
+          Recent <span className="text-secondary">Complaints</span>
         </h2>
         <LatestIssueCards></LatestIssueCards>
       </section>

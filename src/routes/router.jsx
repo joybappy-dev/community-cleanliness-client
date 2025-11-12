@@ -7,6 +7,8 @@ import All_Issue from "../pages/All_Issue";
 import Add_Issue from "../pages/Add_Issue";
 import My_Issue from "../pages/My_Issue";
 import MyContribution from "../pages/MyContribution";
+import IssueDetails from "../pages/IssueDetails";
+import PrivateRoute from "../components/PrivateRoute";
 
 const router = createBrowserRouter([
   {
@@ -34,9 +36,15 @@ const router = createBrowserRouter([
         path: "my-contribution",
         Component: MyContribution,
       },
+      {
+        path: "issue-details",
+        element: (
+          <PrivateRoute>
+            <IssueDetails></IssueDetails>
+          </PrivateRoute>
+        ),
+      },
     ],
-
-    
   },
 
   {
