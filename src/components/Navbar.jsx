@@ -47,7 +47,7 @@ const Navbar = () => {
   );
   return (
     <div>
-      <div className="navbar md:px-5 pr-0 py-5">
+      <div className="navbar md:px-5 pr-0 py-5 backdrop:blur-2xl bg-white/95 shadow">
         <div className="navbar-start flex items-center gap-1">
           <div className="dropdown">
             <div

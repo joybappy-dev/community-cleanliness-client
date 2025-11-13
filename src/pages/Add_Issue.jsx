@@ -12,7 +12,7 @@ const Add_Issue = () => {
     const title = e.target.title.value;
     const category = e.target.category.value;
     const location = e.target.location.value;
-    const amount = e.target.amount.value;
+    const amount = parseInt(e.target.amount.value);
     const description = e.target.description.value;
     const image = e.target.image.value;
     const status = e.target.status.value;
