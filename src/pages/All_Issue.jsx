@@ -13,7 +13,10 @@ const All_Issue = () => {
       });
   }, []);
 
-  console.log(loadingAllIssues,allIssues)
+  if(loadingAllIssues){
+    return 
+  }
+
   return (
     <div className="max-w-7xl mx-auto my-10">
       <h2 className="my-10 text-3xl md:text-4xl font-bold text-center">All <span className="text-secondary">Issue</span></h2>

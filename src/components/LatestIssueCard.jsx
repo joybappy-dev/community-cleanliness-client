@@ -2,17 +2,13 @@ import React from "react";
 import { Link } from "react-router";
 
 const LatestIssueCard = ({ issue }) => {
-  const { description, location, title, category, date, image } = issue;
+  const { description, location, title, category, date, image, _id } = issue;
   return (
     <div>
       <div className="card  border border-gray-200 shadow-sm flex flex-col h-full bg-white hover:shadow-md transition-shadow duration-300">
         {/* Image */}
         <figure className="h-56 w-full overflow-hidden rounded-t-xl">
-          <img
-            src={image}
-            alt={title}
-            className="w-full h-full object-cover"
-          />
+          <img src={image} alt={title} className="w-full h-full object-cover" />
         </figure>
 
         {/* Content */}
@@ -42,7 +38,7 @@ const LatestIssueCard = ({ issue }) => {
             </div>
           </div>
 
-          <Link to="/issue-details">
+          <Link to={`/issue-details/${_id}`}>
             {/* Button */}
             <button className="btn mt-4 bg-primary text-white hover:bg-secondary w-full">
               See Details

@@ -2,7 +2,8 @@ import React from "react";
 import { Link } from "react-router";
 
 const IssueCard = ({ issue }) => {
-  const { title, image, description, category, date, location, amount } = issue;
+  const { title, image, description, category, date, location, amount, _id } = issue;
+
   return (
     <div>
       <div className="card  border border-gray-200 shadow-sm flex flex-col h-full bg-white hover:shadow-md transition-shadow duration-300">
@@ -41,7 +42,7 @@ const IssueCard = ({ issue }) => {
             </div>
           </div>
 
-          <Link to="/issue-details">
+          <Link to={`/issue-details/${_id}`}>
             {/* Button */}
             <button className="btn mt-4 bg-primary text-white hover:bg-secondary w-full">
               See Details

@@ -41,7 +41,8 @@ const router = createBrowserRouter([
         Component: MyContribution,
       },
       {
-        path: "issue-details",
+        path: "issue-details/:id",
+        loader: ({ params }) => fetch(`http://localhost:3000/issue-details/${params.id}`),
         element: (
           <PrivateRoute>
             <IssueDetails></IssueDetails>
