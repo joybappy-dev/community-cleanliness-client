@@ -30,7 +30,6 @@ const Add_Issue = () => {
       email,
     };
 
-    // console.log({ title , category, location, amount, description, image, status, date, email});
 
     fetch("https://cleanliness-api.vercel.app/add-issue", {
       method: "POST",

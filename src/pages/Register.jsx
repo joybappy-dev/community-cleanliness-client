@@ -125,7 +125,7 @@ const Register = () => {
                 name="password"
                 required
               />
-              <p className="text-red-500">{pserror} j</p>
+              <p className="text-red-500">{pserror} </p>
 
               {/* LOGIN BUTTON */}
               <button className="btn btn-primary mt-4 ">Register</button>

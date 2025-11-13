@@ -9,7 +9,6 @@ const Navbar = () => {
   const handleSignOut = () => {
     signOutUser()
       .then(() => {
-        console.log("signout successful");
         Swal.fire({
           title: "Logged Out Successfully",
           icon: "success",
@@ -17,7 +16,6 @@ const Navbar = () => {
         });
       })
       .catch((error) => {
-        console.log(error);
         Swal.fire({
           icon: "error",
           title: "Oops...",

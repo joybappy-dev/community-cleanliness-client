@@ -14,7 +14,11 @@ const All_Issue = () => {
   }, []);
 
   if (loadingAllIssues) {
-    return;
+    return (
+      <div className="w-7xl mx-auto">
+        <span className="min-h-screen  loading loading-dots  loading-xl mx-auto text-secondary"></span>
+      </div>
+    );
   }
 
   return (

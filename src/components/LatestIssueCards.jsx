@@ -3,12 +3,14 @@ import LatestIssueCard from "./LatestIssueCard";
 
 const LatestIssueCards = () => {
   const [latestIssues, setLatestIssues] = useState([]);
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     fetch("https://cleanliness-api.vercel.app/latest-issues")
       .then((res) => res.json())
       .then((data) => {
         setLatestIssues(data);
+        setLoading(false)
       });
   }, []);
 
@@ -19,12 +21,15 @@ const LatestIssueCards = () => {
   }
 
   return (
-    <div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+    <div className="">
+      {
+        loading? <span className="loading loading-dots  loading-xl mx-auto text-secondary"></span>:
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {latestIssues.map((issue) => (
           <LatestIssueCard key={issue?._id} issue={issue}></LatestIssueCard>
         ))}
       </div>
+      }
     </div>
   );
 };

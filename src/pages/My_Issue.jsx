@@ -52,7 +52,6 @@ const My_Issue = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        console.log("After update:", data);
         // Update the local state so table refreshes
         setMyIssues(
           myIssues.map((issue) =>
