@@ -5,7 +5,7 @@ const LatestIssueCards = () => {
   const [latestIssues, setLatestIssues] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/latest-issues")
+    fetch("https://cleanliness-api.vercel.app/latest-issues")
       .then((res) => res.json())
       .then((data) => {
         setLatestIssues(data);

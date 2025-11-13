@@ -32,7 +32,7 @@ const Add_Issue = () => {
 
     // console.log({ title , category, location, amount, description, image, status, date, email});
 
-    fetch("http://localhost:3000/add-issue", {
+    fetch("https://cleanliness-api.vercel.app/add-issue", {
       method: "POST",
       headers: {
         "content-type": "application/json",

@@ -10,7 +10,7 @@ const My_Issue = () => {
   const [updateId, setUpdateId] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/my-issues?email=${user?.email}`)
+    fetch(`https://cleanliness-api.vercel.app/my-issues?email=${user?.email}`)
       .then((res) => res.json())
       .then((data) => setMyIssues(data));
   }, [user?.email]);
@@ -26,7 +26,9 @@ const My_Issue = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/issue/${id}`, { method: "DELETE" })
+        fetch(`https://cleanliness-api.vercel.app/issue/${id}`, {
+          method: "DELETE",
+        })
           .then((res) => res.json())
           .then((data) => {
             if (data.deletedCount) {
@@ -43,7 +45,7 @@ const My_Issue = () => {
 
     if (!updateId) return;
 
-    fetch(`http://localhost:3000/issue/update/${updateId}`, {
+    fetch(`https://cleanliness-api.vercel.app/issue/update/${updateId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status }),
