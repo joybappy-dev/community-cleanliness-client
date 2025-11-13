@@ -50,6 +50,7 @@ const Login = () => {
               <input
                 type="email"
                 className="input w-full"
+                required
                 placeholder="Email"
               />
 
@@ -59,6 +60,7 @@ const Login = () => {
                 type="password"
                 className="input w-full"
                 placeholder="Password"
+                required
               />
 
               <div>
