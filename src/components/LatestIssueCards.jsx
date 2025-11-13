@@ -5,7 +5,7 @@ const LatestIssueCards = () => {
   const [latestIssues, setLatestIssues] = useState([]);
 
   useEffect(() => {
-    fetch("https://cleanliness-api.vercel.app/latest-issues")
+    fetch("http://localhost:3000/latest-issues")
       .then((res) => res.json())
       .then((data) => {
         setLatestIssues(data);
@@ -14,9 +14,7 @@ const LatestIssueCards = () => {
 
   if (latestIssues.length === 0) {
     return (
-      <p className="text-gray-500 font-bold text-center">
-        No Complaints To Show
-      </p>
+      <p className="text-white font-bold text-center">No Complaints To Show</p>
     );
   }
 

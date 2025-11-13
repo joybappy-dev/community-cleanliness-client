@@ -63,6 +63,15 @@ const router = createBrowserRouter([
     path: "register",
     Component: Register,
   },
+
+  {
+    path: "*",
+    element: (
+      <p className="text-4xl font-bold flex justify-center items-center min-h-screen text-center">
+        404 <br /> Page Not Found
+      </p>
+    ),
+  },
 ]);
 
 export default router;

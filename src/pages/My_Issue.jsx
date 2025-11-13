@@ -5,7 +5,7 @@ const My_Issue = () => {
   const { user } = use(AuthContext);
   const [myIssues, setMyIssues] = useState([]);
   useEffect(() => {
-    fetch(`https://cleanliness-api.vercel.app/my-issues?email=${user?.email}`)
+    fetch(`http://localhost:3000/my-issues?email=${user?.email}`)
       .then((res) => res.json())
       .then((data) => {
         setMyIssues(data);
@@ -23,7 +23,7 @@ const My_Issue = () => {
       <div className="overflow-x-auto ">
         <table className="table w-full">
           {/* Table Head */}
-          <thead className="bg-base-200 text-gray-800 text-sm md:text-base">
+          <thead className="bg-base-200 text-white-800 text-sm md:text-base">
             <tr>
               <th className="text-center">SL</th>
               <th>Issue</th>
@@ -37,7 +37,7 @@ const My_Issue = () => {
             {myIssues.map((issue, idx) => (
               <tr
                 key={issue?._id}
-                className="hover:bg-base-100 transition-all duration-200"
+                className="hover:bg-base-100 bg-base-300 transition-all duration-200"
               >
                 {/* SL */}
                 <th className="text-center text-sm md:text-base py-3">
@@ -55,10 +55,10 @@ const My_Issue = () => {
                       />
                     </div>
                     <div>
-                      <p className="font-semibold text-gray-800 text-sm md:text-base">
+                      <p className="font-semibold text-white-800 text-sm md:text-base">
                         {issue?.title}
                       </p>
-                      <p className="text-xs md:text-sm text-gray-500 truncate max-w-[120px] md:max-w-none">
+                      <p className="text-xs md:text-sm text-white truncate max-w-[120px] md:max-w-none">
                         {issue?.category}
                       </p>
                     </div>
@@ -67,7 +67,7 @@ const My_Issue = () => {
 
                 {/* Issue */}
                 <td className="py-3">
-                  <p className="font-medium text-gray-700 text-sm md:text-base truncate max-w-[140px] md:max-w-none">
+                  <p className="font-medium text-white-700 text-sm md:text-base truncate max-w-[140px] md:max-w-none">
                     {issue?.status}
                   </p>
                 </td>

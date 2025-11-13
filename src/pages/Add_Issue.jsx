@@ -32,7 +32,7 @@ const Add_Issue = () => {
 
     // console.log({ title , category, location, amount, description, image, status, date, email});
 
-    fetch("https://cleanliness-api.vercel.app/add-issue", {
+    fetch("http://localhost:3000/add-issue", {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -60,7 +60,7 @@ const Add_Issue = () => {
         <div className=" md:flex w-full mx-auto justify-center items-center my-10 px-4 ">
           <form
             onSubmit={handleAddIssue}
-            className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-2xl p-10 shadow-2xl"
+            className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-2xl p-10 shadow-2xl bg-base-300"
           >
             {/* Title */}
             <div className="flex flex-col">

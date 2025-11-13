@@ -8,7 +8,7 @@ const IssueDetails = () => {
   const [issue, setIssue] = useState({});
   const { id } = useParams();
   useEffect(() => {
-    fetch(`https://cleanliness-api.vercel.app/issue-details/${id}`)
+    fetch(`http://localhost:3000/issue-details/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setIssue(data);
@@ -24,7 +24,7 @@ const IssueDetails = () => {
 
   const [contributions, setContributions] = useState([]);
   useEffect(() => {
-    fetch(`https://cleanliness-api.vercel.app/issue/${id}/contributions`)
+    fetch(`http://localhost:3000/issue/${id}/contributions`)
       .then((res) => res.json())
       .then((data) => {
         setContributions(data);
@@ -56,7 +56,7 @@ const IssueDetails = () => {
       issueId,
     };
 
-    fetch("https://cleanliness-api.vercel.app/add-contribution", {
+    fetch("http://localhost:3000/add-contribution", {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -81,24 +81,25 @@ const IssueDetails = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto my-10">
+    <div className="max-w-7xl mx-auto my-10 dark:text-white">
       <div className=" mx-auto my-10 px-4 md:px-0">
         {/* Title */}
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+        <h1 className="text-3xl md:text-4xl font-bold text-white-900 mb-2">
           {title}
         </h1>
 
         {/* Meta Info */}
-        <div className="text-sm text-gray-500 mb-6">
+        <div className="text-sm text-white mb-6">
           <span className="mr-4">
             Category:{" "}
-            <span className=" font-medium text-gray-800">{category}</span>
+            <span className=" font-medium text-white-800">{category}</span>
           </span>
           <span className="mr-4">
-            Date: <span className="font-medium text-gray-800">{date}</span>
+            Date: <span className="font-medium text-white-800">{date}</span>
           </span>
           <span>
-            Budget: <span className="font-medium text-gray-800 ">{amount}</span>
+            Budget:{" "}
+            <span className="font-medium text-white-800 ">{amount}</span>
           </span>
         </div>
 
@@ -112,9 +113,9 @@ const IssueDetails = () => {
         </div>
 
         {/* Content */}
-        <div className="prose max-w-none text-gray-800 leading-relaxed">
+        <div className="prose max-w-none text-white-800 leading-relaxed">
           <p className="mb-4">
-            <span className="font-semibold text-gray-900">Location:</span>{" "}
+            <span className="font-semibold text-white-900">Location:</span>{" "}
             {location}
           </p>
           <p className="mb-4">{description}</p>
@@ -262,7 +263,7 @@ const IssueDetails = () => {
           <div className="overflow-x-auto ">
             <table className="table w-full">
               {/* Table Head */}
-              <thead className="bg-base-200 text-gray-800 text-sm md:text-base">
+              <thead className="bg-base-200 text-white-800 text-sm md:text-base">
                 <tr>
                   <th className="text-center">SL</th>
                   <th>Contributor</th>
@@ -294,10 +295,10 @@ const IssueDetails = () => {
                           </div>
                         </div>
                         <div>
-                          <p className="font-semibold text-gray-800 text-sm md:text-base">
+                          <p className="font-semibold text-white-800 text-sm md:text-base">
                             {contribution.contributorName}
                           </p>
-                          <p className="text-xs md:text-sm text-gray-500 truncate max-w-[120px] md:max-w-none">
+                          <p className="text-xs md:text-sm text-white truncate max-w-[120px] md:max-w-none">
                             {contribution.email}
                           </p>
                         </div>
@@ -306,7 +307,7 @@ const IssueDetails = () => {
 
                     {/* Issue */}
                     <td className="py-3">
-                      <p className="font-medium text-gray-700 text-sm md:text-base truncate max-w-[140px] md:max-w-none">
+                      <p className="font-medium text-white-700 text-sm md:text-base truncate max-w-[140px] md:max-w-none">
                         {contribution.title}
                       </p>
                     </td>

@@ -5,7 +5,7 @@ const LatestIssueCard = ({ issue }) => {
   const { description, location, title, category, date, image, _id } = issue;
   return (
     <div>
-      <div className="card  border border-gray-200 shadow-sm flex flex-col h-full bg-white hover:shadow-md transition-shadow duration-300">
+      <div className="card   border-gray-200 shadow-sm bg-base-300 flex flex-col h-full  hover:shadow-md transition-shadow duration-300">
         {/* Image */}
         <figure className="h-56 w-full overflow-hidden rounded-t-xl">
           <img src={image} alt={title} className="w-full h-full object-cover" />
@@ -13,26 +13,26 @@ const LatestIssueCard = ({ issue }) => {
 
         {/* Content */}
         <div className="card-body flex flex-col grow p-5">
-          <h2 className="text-lg font-semibold text-gray-800 leading-tight">
+          <h2 className="text-lg font-semibold text-white-800 leading-tight">
             {title}
           </h2>
 
-          <p className="text-sm text-gray-600 mt-2 line-clamp-3 grow">
+          <p className="text-sm text-white-600 mt-2 line-clamp-3 grow">
             {description}
           </p>
 
           {/* Meta Info */}
-          <div className="mt-4 text-sm text-gray-700">
-            <span className="px-2 py-0.5 border border-gray-300  rounded-md bg-gray-200">
+          <div className="mt-4 text-sm text-white-700">
+            <span className="px-2 py-0.5 border border-gray-300  rounded-md ">
               {category}
             </span>{" "}
             <br />
             <br />
             <div className="flex flex-wrap gap-2">
-              <span className="px-2 py-0.5 border border-gray-300 rounded-md bg-gray-50">
+              <span className="px-2 py-0.5 border border-gray-300 rounded-md ">
                 {location}
               </span>
-              <span className="px-2 py-0.5 border border-gray-300 rounded-md bg-gray-50">
+              <span className="px-2 py-0.5 border border-gray-300 rounded-md ">
                 {date}
               </span>
             </div>

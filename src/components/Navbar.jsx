@@ -47,7 +47,7 @@ const Navbar = () => {
   );
   return (
     <div>
-      <div className="navbar md:px-5 pr-0 py-5 backdrop:blur-2xl bg-white/95 shadow">
+      <div className="navbar md:px-5 pr-0 py-5 bg-base-300  shadow">
         <div className="navbar-start flex items-center gap-1">
           <div className="dropdown">
             <div
@@ -87,6 +87,12 @@ const Navbar = () => {
 
         <div className="navbar-end space-x-5">
           <div className="flex gap-4 items-center">
+            <input
+              type="checkbox"
+              value="dark"
+              className="toggle theme-controller"
+            />
+
             <ul className="lg:flex gap-4 items-center hidden">{links}</ul>
           </div>
 

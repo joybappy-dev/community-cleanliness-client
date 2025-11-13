@@ -121,7 +121,7 @@ const Register = () => {
           {/* Google */}
           <button
             onClick={handleGoogleLogin}
-            className="btn w-full bg-white text-black border-secondary mt-1"
+            className="btn w-full bg-white text-white border-secondary mt-1"
           >
             <svg
               aria-label="Google logo"
