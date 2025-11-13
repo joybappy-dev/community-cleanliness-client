@@ -53,6 +53,7 @@ const MyContribution = () => {
           </tbody>
         </table>
       </div>
+      <button className="btn">Download PDF</button>
     </div>
   );
 };
