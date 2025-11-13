@@ -18,7 +18,7 @@ import ReportByCategory from "../components/ReportByCategory";
 const Home = () => {
   return (
     <div className="max-w-7xl mx-auto mb-10 p-2">
-      <h2 className="text-3xl md:text-4xl font-bold text-primary text-center my-10">
+      <h2 className="text-3xl md:text-4xl font-bold text-center my-10">
         Join <br /> The <span className="text-secondary">Clean Movement</span>
       </h2>
       {/* Swiper Carousel */}
@@ -51,7 +51,7 @@ const Home = () => {
 
       {/* REPORT BY CATEGORY */}
       <section className="report-category bg-base-200 mt-32 md:p-10 pt-5 rounded-xl">
-        <h2 className="text-3xl md:text-4xl font-bold text-primary text-center mb-10">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-10">
           Report By <span className="text-secondary">Category</span>
         </h2>
         <ReportByCategory></ReportByCategory>
@@ -59,7 +59,7 @@ const Home = () => {
 
       {/* LATEST ISSUES */}
       <section className="latest-issues mt-32 ">
-        <h2 className="text-3xl md:text-4xl font-bold text-primary text-center mb-10 md:mb-20">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-10 md:mb-20">
           Recent <span className="text-secondary">Complaints</span>
         </h2>
         <LatestIssueCards></LatestIssueCards>

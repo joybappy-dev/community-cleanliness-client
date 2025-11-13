@@ -11,6 +11,11 @@ const LatestIssueCards = () => {
         setLatestIssues(data);
       });
   }, []);
+
+  if(latestIssues.length === 0){
+    return <p className="text-gray-500 font-bold text-center">No Complaints To Show</p>
+  }
+
   return (
     <div>
      

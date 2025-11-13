@@ -1,15 +1,27 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import IssueCard from "../components/IssueCard";
 
 const All_Issue = () => {
+  const [allIssues, setAllIssues] = useState([]);
+  const [loadingAllIssues, setLoadingAllIssues] = useState(true);
+  useEffect(() => {
+    fetch("http://localhost:3000/all-issues")
+      .then((res) => res.json())
+      .then((data) => {
+        setAllIssues(data);
+        setLoadingAllIssues(false);
+      });
+  }, []);
+
+  console.log(loadingAllIssues,allIssues)
   return (
     <div className="max-w-7xl mx-auto my-10">
-      <h2>All Issue</h2>
-      <p>
-        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Perferendis
-        incidunt saepe, officia atque quod odit assumenda consequuntur ipsa
-        culpa ad cupiditate qui aliquid eius vero exercitationem sit eligendi
-        vel libero?
-      </p>
+      <h2 className="my-10 text-3xl md:text-4xl font-bold text-center">All <span className="text-secondary">Issue</span></h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        {
+          allIssues.map(issue => <IssueCard key={issue?._id} issue={issue}></IssueCard>)
+        }
+      </div>
     </div>
   );
 };

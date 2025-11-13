@@ -5,7 +5,7 @@
 
 @plugin "daisyui/theme" {
   default: true;
-  --color-primary: #1b5e20;
+  --color-primary: #008236;
   --color-secondary: #2dcc37;
 }
 

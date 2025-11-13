@@ -2,14 +2,14 @@ import React from "react";
 import { Link } from "react-router";
 
 const LatestIssueCard = ({ issue }) => {
-  const { description, location, title, category, date } = issue;
+  const { description, location, title, category, date, image } = issue;
   return (
     <div>
       <div className="card  border border-gray-200 shadow-sm flex flex-col h-full bg-white hover:shadow-md transition-shadow duration-300">
         {/* Image */}
         <figure className="h-56 w-full overflow-hidden rounded-t-xl">
           <img
-            src="https://cosmosgroup.sgp1.digitaloceanspaces.com/news/LHEpXHYzJ8fccKgAyyEcfc3tkOW2fxlW6QNOfPmf.jpeg"
+            src={image}
             alt={title}
             className="w-full h-full object-cover"
           />

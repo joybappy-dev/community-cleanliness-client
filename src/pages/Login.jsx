@@ -110,7 +110,7 @@ const Login = () => {
             <span>
               <Link
                 to="/register"
-                className="text-primary hover:text-secondary font-semibold"
+                className="text-primary hover:text-secondary hover:underline font-semibold"
               >
                 Register
               </Link>

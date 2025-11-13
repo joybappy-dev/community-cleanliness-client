@@ -1,16 +1,67 @@
-import React from "react";
+import React, { use } from "react";
+import AuthContext from "../components/AuthContext";
+import { formatDate } from "date-fns";
+import Swal from "sweetalert2";
 
 const Add_Issue = () => {
+  const { user } = use(AuthContext);
+  const today = formatDate(new Date(), "yy-MM-dd");
+
+  const handleAddIssue = (e) => {
+    e.preventDefault();
+    const title = e.target.title.value;
+    const category = e.target.category.value;
+    const location = e.target.location.value;
+    const amount = e.target.amount.value;
+    const description = e.target.description.value;
+    const image = e.target.image.value;
+    const status = e.target.status.value;
+    const date = e.target.date.value;
+    const email = e.target.email.value;
+    const newIssue = {
+      title,
+      category,
+      location,
+      amount,
+      description,
+      image,
+      status,
+      date,
+      email,
+    };
+
+    // console.log({ title , category, location, amount, description, image, status, date, email});
+
+    fetch("http://localhost:3000/add-issue", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(newIssue),
+    })
+      .then((res) => res.json())
+      .then(() => {
+        Swal.fire({
+          title: "Your Issue Added Successfully",
+          icon: "success",
+        });
+        e.target.reset();
+      });
+  };
+
   return (
     <div className="max-w-7xl mx-auto">
       <div className="md:grid grid-cols-2 min-h-[calc(100vh-350px)] my-20">
         <div className=" flex justify-center items-center">
-          <h2 className="text-3xl md:text-7xl font-bold text-primary text-center leading-snug">
+          <h2 className="text-3xl md:text-7xl font-bold text-center leading-snug">
             Add <br /> Your Complaint To Fix It 🔜
           </h2>
         </div>
         <div className=" md:flex w-full mx-auto justify-center items-center my-10 px-4 ">
-          <form className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-2xl p-10 shadow-2xl">
+          <form
+            onSubmit={handleAddIssue}
+            className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-2xl p-10 shadow-2xl"
+          >
             {/* Title */}
             <div className="flex flex-col">
               <label className="label">Issue Title</label>
@@ -19,13 +70,19 @@ const Add_Issue = () => {
                 className="input w-full"
                 placeholder="Enter Your Issue Title"
                 name="title"
+                required
               />
             </div>
 
             {/* Category */}
             <div className="flex flex-col">
               <label className="label">Category</label>
-              <select className="select w-full" name="category" defaultValue="">
+              <select
+                className="select w-full"
+                name="category"
+                defaultValue=""
+                required
+              >
                 <option disabled value="">
                   Select Issue Category
                 </option>
@@ -48,6 +105,7 @@ const Add_Issue = () => {
                 className="input w-full"
                 placeholder="Enter Location"
                 name="location"
+                required
               />
             </div>
 
@@ -59,6 +117,7 @@ const Add_Issue = () => {
                 className="input w-full"
                 placeholder="Enter Amount"
                 name="amount"
+                required
               />
             </div>
 
@@ -70,6 +129,7 @@ const Add_Issue = () => {
                 className="input w-full"
                 placeholder="Enter Description"
                 name="description"
+                required
               />
             </div>
 
@@ -81,6 +141,7 @@ const Add_Issue = () => {
                 className="input w-full"
                 placeholder="Enter Image URL"
                 name="image"
+                required
               />
             </div>
 
@@ -93,6 +154,7 @@ const Add_Issue = () => {
                 type="text"
                 className="input w-full"
                 name="status"
+                required
               />
             </div>
 
@@ -100,11 +162,12 @@ const Add_Issue = () => {
             <div className="flex flex-col">
               <label className="label">Date</label>
               <input
-                defaultValue="new date"
+                defaultValue={today}
                 readOnly
                 type="text"
                 className="input w-full"
                 name="date"
+                required
               />
             </div>
 
@@ -112,11 +175,12 @@ const Add_Issue = () => {
             <div className="flex flex-col md:col-span-2">
               <label className="label">Email</label>
               <input
-                defaultValue="useremail@.com"
+                defaultValue={user?.email}
                 readOnly
                 type="email"
                 className="input w-full"
                 name="email"
+                required
               />
             </div>
 
