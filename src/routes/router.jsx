@@ -42,7 +42,11 @@ const router = createBrowserRouter([
       },
       {
         path: "my-contribution",
-        Component: MyContribution,
+        element: (
+          <PrivateRoute>
+            <MyContribution></MyContribution>
+          </PrivateRoute>
+        ),
       },
       {
         path: "issue-details/:id",

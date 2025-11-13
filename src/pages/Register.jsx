@@ -1,4 +1,4 @@
-import React, { use } from "react";
+import React, { use, useState } from "react";
 import regisgerImage from "../assets/register.jpg";
 import { Link, useNavigate } from "react-router";
 import { FaHome } from "react-icons/fa";
@@ -8,6 +8,9 @@ import Swal from "sweetalert2";
 const Register = () => {
   const navigate = useNavigate();
   const { createUser, googleLogin } = use(AuthContext);
+  const [pserror, setPserror] = useState(null);
+  const uppercase = /[A-Z]/;
+  const lowercase = /[a-z]/;
 
   // EP REGISTER
   const handleRegister = (e) => {
@@ -16,13 +19,19 @@ const Register = () => {
     const photoURL = e.target.photo.value;
     const email = e.target.email.value;
     const password = e.target.password.value;
-
-    console.log({
-      displayName,
-      photoURL,
-      email,
-      password,
-    });
+    setPserror("");
+    if (password.length < 6) {
+      setPserror("password mustbe 6 or more character");
+      return;
+    }
+    if (!uppercase.test(password)) {
+      setPserror("Must have an uppercase letter");
+      return;
+    }
+    if (!lowercase.test(password)) {
+      setPserror("Must have a lowercase letter");
+      return;
+    }
 
     createUser(email, password)
       .then(() => {
@@ -85,6 +94,7 @@ const Register = () => {
                 className="input w-full"
                 placeholder="Name"
                 name="name"
+                required
               />
 
               {/* PHOTO URL*/}
@@ -94,6 +104,7 @@ const Register = () => {
                 className="input w-full"
                 placeholder="Photo URL"
                 name="photo"
+                required
               />
               {/* EMAIL */}
               <label className="label">Email</label>
@@ -102,6 +113,7 @@ const Register = () => {
                 className="input w-full"
                 placeholder="Email"
                 name="email"
+                required
               />
 
               {/* PASSWORD */}
@@ -111,7 +123,9 @@ const Register = () => {
                 className="input w-full"
                 placeholder="Password"
                 name="password"
+                required
               />
+              <p className="text-red-500">{pserror} j</p>
 
               {/* LOGIN BUTTON */}
               <button className="btn btn-primary mt-4 ">Register</button>
@@ -121,7 +135,7 @@ const Register = () => {
           {/* Google */}
           <button
             onClick={handleGoogleLogin}
-            className="btn w-full bg-white text-white border-secondary mt-1"
+            className="btn w-full bg-white  border-secondary mt-1"
           >
             <svg
               aria-label="Google logo"
