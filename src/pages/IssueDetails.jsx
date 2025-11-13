@@ -15,12 +15,21 @@ const IssueDetails = () => {
       });
   }, [id]);
 
-  const { category, title, date, amount, location, description, image } =
+  const { category, title, date, amount, location, description, image, _id } =
     issue || {};
 
   const modalRef = useRef(null);
   const today = formatDate(new Date(), "yy-MM-dd");
   const { user } = use(AuthContext);
+
+  const [contributions, setContributions] = useState([]);
+  useEffect(() => {
+    fetch(`http://localhost:3000/issue/${id}/contributions`)
+      .then((res) => res.json())
+      .then((data) => {
+        setContributions(data);
+      });
+  }, [id]);
 
   const handleModalSubmit = (e) => {
     e.preventDefault();
@@ -33,6 +42,7 @@ const IssueDetails = () => {
     const address = e.target.address.value;
     const date = e.target.date.value;
     const additional = e.target.additional.value;
+    const issueId = _id;
 
     const newContribution = {
       title,
@@ -43,6 +53,7 @@ const IssueDetails = () => {
       address,
       date,
       additional,
+      issueId,
     };
 
     fetch("http://localhost:3000/add-contribution", {
@@ -55,6 +66,9 @@ const IssueDetails = () => {
       .then((res) => res.json())
       .then((data) => {
         if (data.insertedId) {
+          const updateContribution = [...contributions, newContribution];
+          setContributions(updateContribution);
+
           Swal.fire({
             title: "Your  Have Contributed Successfully",
             icon: "success",
@@ -236,6 +250,76 @@ const IssueDetails = () => {
               </div>
             </div>
           </dialog>
+        </div>
+      </div>
+
+      <div>
+        <h2 className="text-3xl md:text-4xl font-bold text-center mt-20 mb-10">
+          Contributions On This Issue ({contributions.length})
+        </h2>
+
+        <div>
+          <div className="overflow-x-auto ">
+            <table className="table w-full">
+              {/* Table Head */}
+              <thead className="bg-base-200 text-gray-800 text-sm md:text-base">
+                <tr>
+                  <th className="text-center">SL</th>
+                  <th>Contributor</th>
+                  <th>Issue</th>
+                  <th className="text-right">Amount</th>
+                </tr>
+              </thead>
+
+              {/* Table Body */}
+              <tbody>
+                {contributions.map((contribution, idx) => (
+                  <tr
+                    key={idx}
+                    className="hover:bg-base-100 transition-all duration-200 "
+                  >
+                    {/* SL */}
+                    <th className="text-center text-sm md:text-base py-3">
+                      {idx + 1}
+                    </th>
+
+                    {/* Contributor */}
+                    <td className="py-3">
+                      <div className="flex items-center gap-3">
+                        <div className="avatar">
+                          <div className="mask mask-squircle h-10 w-10 md:h-12 md:w-12 bg-base-300 flex items-center justify-center text-sm md:text-lg font-semibold text-primary">
+                            {contribution.contributorName
+                              ?.charAt(0)
+                              .toUpperCase()}
+                          </div>
+                        </div>
+                        <div>
+                          <p className="font-semibold text-gray-800 text-sm md:text-base">
+                            {contribution.contributorName}
+                          </p>
+                          <p className="text-xs md:text-sm text-gray-500 truncate max-w-[120px] md:max-w-none">
+                            {contribution.email}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+
+                    {/* Issue */}
+                    <td className="py-3">
+                      <p className="font-medium text-gray-700 text-sm md:text-base truncate max-w-[140px] md:max-w-none">
+                        {contribution.title}
+                      </p>
+                    </td>
+
+                    {/* Amount */}
+                    <td className="text-right font-semibold text-primary text-sm md:text-base py-3">
+                      ${contribution.amount}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
