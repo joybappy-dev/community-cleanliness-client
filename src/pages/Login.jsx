@@ -4,29 +4,42 @@ import { Link, useNavigate } from "react-router";
 import { FaHome } from "react-icons/fa";
 import Swal from "sweetalert2";
 import AuthContext from "../components/AuthContext";
+import toast from "react-hot-toast";
 
 const Login = () => {
-  const { googleLogin } = use(AuthContext);
+  const { googleLogin, signInUser, setLoadingUser } = use(AuthContext);
   const navigate = useNavigate();
 
   // GOOGLE LOGIN
-  const handleGoogleLogin = () => {
-    googleLogin()
-      .then(() => {
-        Swal.fire({
-          title: "Logged in Successfully",
-          icon: "success",
-          draggable: false,
-        });
-        navigate("/");
-      })
-      .catch((error) => {
-        Swal.fire({
-          icon: "error",
-          title: "Oops...",
-          text: `${error.code}`,
-        });
-      });
+  const handleGoogleLogin = async () => {
+    try {
+      const res = await googleLogin();
+      toast.success(`Logged in as ${res.user?.displayName}`);
+      navigate("/");
+    } catch (err) {
+      if (err.code !== "auth/popup-closed-by-user") {
+        toast.error(err.code);
+      }
+    } finally {
+      setLoadingUser(false);
+    }
+  };
+
+  // EP LOGIN
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    try {
+      const password = e.target.password.value;
+      const email = e.target.email.value;
+      const res = await signInUser(email, password);
+      console.log(res.user);
+      navigate("/");
+      toast.success(`Logged in as ${res.user?.displayName}`);
+    } catch (err) {
+      toast.error(err.code);
+    } finally {
+      setLoadingUser(false);
+    }
   };
 
   return (
@@ -43,7 +56,7 @@ const Login = () => {
       {/* LOGIN FORM RIGHT */}
       <div className="col-span-3 flex flex-col justify-center">
         <div className="w-full p-10 bg-white">
-          <form>
+          <form onSubmit={handleLogin}>
             <fieldset className="fieldset">
               {/* EMAIL */}
               <label className="label">Email</label>
@@ -52,6 +65,7 @@ const Login = () => {
                 className="input w-full"
                 required
                 placeholder="Email"
+                name="email"
               />
 
               {/* PASSWORD */}
@@ -61,6 +75,7 @@ const Login = () => {
                 className="input w-full"
                 placeholder="Password"
                 required
+                name="password"
               />
 
               <div>

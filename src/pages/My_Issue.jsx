@@ -10,7 +10,9 @@ const My_Issue = () => {
   const [updateId, setUpdateId] = useState(null);
 
   useEffect(() => {
-    fetch(`https://cleanliness-api.vercel.app/my-issues?email=${user?.email}`)
+    fetch(
+      `https://community-cleanliness-server-gold.vercel.app/my-issues?email=${user?.email}`
+    )
       .then((res) => res.json())
       .then((data) => setMyIssues(data));
   }, [user?.email]);
@@ -26,9 +28,12 @@ const My_Issue = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`https://cleanliness-api.vercel.app/issue/${id}`, {
-          method: "DELETE",
-        })
+        fetch(
+          `https://community-cleanliness-server-gold.vercel.app/issue/${id}`,
+          {
+            method: "DELETE",
+          }
+        )
           .then((res) => res.json())
           .then((data) => {
             if (data.deletedCount) {
@@ -45,12 +50,15 @@ const My_Issue = () => {
 
     if (!updateId) return;
 
-    fetch(`https://cleanliness-api.vercel.app/issue/update/${updateId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status }),
-    })
-      .then((res) => res.json())
+    fetch(
+      `https://community-cleanliness-server-gold.vercel.app/issue/update/${updateId}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      }
+    )
+      .then((res) => res.json())  
       .then((data) => {
         // Update the local state so table refreshes
         setMyIssues(

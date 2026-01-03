@@ -7,7 +7,7 @@ const IssueCard = ({ issue }) => {
 
   return (
     <div>
-      <div className="card bg-base-300 border-gray-200 shadow-sm flex flex-col h-full hover:shadow-md transition-shadow duration-300">
+      <div className="card bg-base-100 border-gray-200 shadow-sm flex flex-col h-full hover:shadow-md transition-shadow duration-300">
         {/* Image */}
         <figure className="h-56 w-full overflow-hidden rounded-t-xl">
           <img src={image} alt={title} className="w-full h-full object-cover" />
@@ -15,9 +15,7 @@ const IssueCard = ({ issue }) => {
 
         {/* Content */}
         <div className="card-body flex flex-col grow p-5">
-          <h2 className="text-lg font-semibold leading-tight">
-            {title}
-          </h2>
+          <h2 className="text-lg font-semibold leading-tight">{title}</h2>
 
           <p className="text-sm text-white-600 mt-2 line-clamp-3 grow">
             {description}

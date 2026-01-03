@@ -5,7 +5,7 @@ const All_Issue = () => {
   const [allIssues, setAllIssues] = useState([]);
   const [loadingAllIssues, setLoadingAllIssues] = useState(true);
   useEffect(() => {
-    fetch("https://cleanliness-api.vercel.app/all-issues")
+    fetch("https://community-cleanliness-server-gold.vercel.app/all-issues")
       .then((res) => res.json())
       .then((data) => {
         setAllIssues(data);

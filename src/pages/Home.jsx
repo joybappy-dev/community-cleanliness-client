@@ -15,11 +15,13 @@ import cleaning from "../assets/cleaning.jpg";
 import LatestIssueCards from "../components/LatestIssueCards";
 import ReportByCategory from "../components/ReportByCategory";
 
+
 const Home = () => {
   return (
     <div className="max-w-7xl mx-auto mb-10 p-2">
       <h2 className="text-3xl md:text-4xl font-bold text-center my-10">
-        Join <br /> The <span className="text-secondary">Clean Movement</span>
+        Join <br /> The{" "}
+        <span className="text-secondary dark:text-red-500">Clean Movement</span>
       </h2>
       {/* Swiper Carousel */}
       <div className=" carousel w-full max-h-[300px] md:max-h-[500px] rounded-">

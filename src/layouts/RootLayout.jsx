@@ -6,9 +6,9 @@ import Footer from "../components/Footer";
 const RootLayout = () => {
   return (
     <div className=" flex flex-col min-h-screen relative">
-      <header className="sticky top-0 z-20 ">
+      <div className="sticky top-0 z-10">
         <Navbar></Navbar>
-      </header>
+      </div>
       <main className="flex-1">
         <Outlet></Outlet>
       </main>

@@ -3,11 +3,13 @@ import AuthContext from "./AuthContext";
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
+  signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
 } from "firebase/auth";
 import { auth } from "../firebase/firebase.init";
 import { GoogleAuthProvider } from "firebase/auth";
+import LoadingSpinner from "./LoadingSpinner/LoadingSpinner";
 
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -18,6 +20,12 @@ const AuthProvider = ({ children }) => {
   const createUser = (email, password) => {
     setLoadingUser(true);
     return createUserWithEmailAndPassword(auth, email, password);
+  };
+
+  // SignIn USER WITH EP
+  const signInUser = (email, password) => {
+    setLoadingUser(true);
+    return signInWithEmailAndPassword(auth, email, password);
   };
 
   // GOOGLE LOGIN
@@ -35,7 +43,6 @@ const AuthProvider = ({ children }) => {
   // GETTING CURRENT USER INFO
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (curremtUser) => {
-      setLoadingUser(true);
       setUser(curremtUser);
       setLoadingUser(false);
     });
@@ -48,7 +55,17 @@ const AuthProvider = ({ children }) => {
     user,
     signOutUser,
     loadingUser,
+    signInUser,
+    setLoadingUser,
   };
+
+  if (loadingUser) {
+    return (
+      <div className="min-h-screen flex justify-center items-center">
+        <LoadingSpinner size={50}></LoadingSpinner>
+      </div>
+    );
+  }
 
   return <AuthContext value={authInfo}>{children}</AuthContext>;
 };
