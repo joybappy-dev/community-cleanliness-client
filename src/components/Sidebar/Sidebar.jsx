@@ -56,7 +56,7 @@ const Sidebar = ({ open, setOpen, links }) => {
 
           {/* User Profile Section */}
           {user && (
-            <div className="flex items-center gap-3 p-4 bg-base-200 rounded-lg mb-6">
+            <div className="flex items-center gap-3 p-4 bg-base-200 rounded-sm mb-6">
               <div className="avatar">
                 <div className="w-12 rounded-full ring-2 ring-primary ring-offset-2 ring-offset-base-100">
                   <img
@@ -126,7 +126,7 @@ const Sidebar = ({ open, setOpen, links }) => {
             {user && (
               <button
                 onClick={handleSignOut}
-                className="btn btn-error btn-outline w-full gap-2"
+                className="btn btn-error btn-outline w-full gap-2 rounded-sm"
               >
                 <CiLogout size={20} />
                 Logout

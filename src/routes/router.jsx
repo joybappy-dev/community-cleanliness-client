@@ -21,6 +21,16 @@ const router = createBrowserRouter([
       },
 
       {
+        path: "login",
+        Component: Login,
+      },
+
+      {
+        path: "register",
+        Component: Register,
+      },
+
+      {
         path: "all-issue",
         Component: All_Issue,
       },
@@ -50,22 +60,9 @@ const router = createBrowserRouter([
       },
       {
         path: "issue-details/:id",
-        element: (
-          <PrivateRoute>
-            <IssueDetails></IssueDetails>
-          </PrivateRoute>
-        ),
+        element: <IssueDetails></IssueDetails>,
       },
     ],
-  },
-
-  {
-    path: "login",
-    Component: Login,
-  },
-  {
-    path: "register",
-    Component: Register,
   },
 
   {

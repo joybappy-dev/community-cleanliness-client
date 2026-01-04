@@ -1,73 +1,91 @@
 import React from "react";
 import { Link } from "react-router";
+import { MdLocationOn, MdCalendarToday, MdCategory } from "react-icons/md";
+import Button from "./Button/Button";
 
 const LatestIssueCard = ({ issue }) => {
-  const { description, location, title, category, date, image, _id } = issue;
+  const { description, location, title, category, date, image, _id, status } =
+    issue;
+
+  const getStatusColor = (status) => {
+    switch (status?.toLowerCase()) {
+      case "resolved":
+        return "badge-success";
+      case "in progress":
+        return "badge-warning";
+      case "pending":
+        return "badge-error";
+      default:
+        return "badge-info";
+    }
+  };
+
   return (
-    <div>
-      <div className="card   border-gray-200 shadow-sm bg-base-300 flex flex-col h-full  hover:shadow-md transition-shadow duration-300">
-        {/* Image */}
-        <figure className="h-56 w-full overflow-hidden rounded-t-xl">
-          <img src={image} alt={title} className="w-full h-full object-cover" />
-        </figure>
+    <div className="card bg-base-200 shadow-sm hover:shadow-xl transition-shadow duration-300 h-full flex flex-col rounded-sm border border-base-300">
+      {/* Image */}
+      <figure className="h-48 w-full overflow-hidden rounded-t-lg relative">
+        <img
+          src={image}
+          alt={title}
+          className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+        />
+        {status && (
+          <div className="absolute top-3 right-3">
+            <span
+              className={`badge ${getStatusColor(
+                status
+              )} text-white font-semibold`}
+            >
+              {status}
+            </span>
+          </div>
+        )}
+      </figure>
 
-        {/* Content */}
-        <div className="card-body flex flex-col grow p-5">
-          <h2 className="text-lg font-semibold text-white-800 leading-tight">
-            {title}
-          </h2>
+      {/* Content */}
+      <div className="card-body p-5 flex flex-col flex-grow">
+        {/* Title */}
+        <h2 className="card-title text-lg font-bold text-base-content line-clamp-2">
+          {title}
+        </h2>
 
-          <p className="text-sm text-white-600 mt-2 line-clamp-3 grow">
-            {description}
-          </p>
+        {/* Description */}
+        <p className="text-sm text-base-content/70 mt-2 line-clamp-3 flex-grow">
+          {description || "ldfjlsdfjlsadjflsdjlds"}
+        </p>
 
-          {/* Meta Info */}
-          <div className="mt-4 text-sm text-white-700">
-            <span className="px-2 py-0.5 border border-gray-300  rounded-md ">
+        {/* Meta Info */}
+        <div className="mt-4 space-y-2">
+          {/* Category */}
+          <div className="flex items-center gap-2 text-sm">
+            <MdCategory className="text-primary" size={16} />
+            <span className="badge badge-primary badge-outline">
               {category}
-            </span>{" "}
-            <br />
-            <br />
-            <div className="flex flex-wrap gap-2">
-              <span className="px-2 py-0.5 border border-gray-300 rounded-md ">
-                {location}
-              </span>
-              <span className="px-2 py-0.5 border border-gray-300 rounded-md ">
-                {date}
-              </span>
-            </div>
+            </span>
           </div>
 
-          <Link to={`/issue-details/${_id}`}>
-            {/* Button */}
-            <button className="btn mt-4 bg-primary text-white hover:bg-secondary w-full">
-              See Details
-            </button>
-          </Link>
+          {/* Location & Date */}
+          <div className="flex flex-wrap gap-3 text-sm text-base-content/70">
+            <div className="flex items-center gap-1">
+              <MdLocationOn className="text-secondary" size={16} />
+              <span className="truncate max-w-[120px]">{location}</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <MdCalendarToday className="text-info" size={14} />
+              <span>{date}</span>
+            </div>
+          </div>
         </div>
+
+        {/* Button */}
+        <Link to={`/issue-details/${_id}`} className="mt-4">
+          <button className="btn btn-primary w-full rounded-sm">
+            View Details
+          </button>
+        </Link>
       </div>
     </div>
   );
 };
 
 export default LatestIssueCard;
-
-// sults: 1-10 of 10
-// _id
-// 6911fcdf6ce7737232652fa9
-// title
-// "Severe Waterlogging near Farmgate overpass"
-// category
-// "Drainage"
-// location
-// "Farmgate, Dhaka"
-// description
-// "After a light rain, the main road becomes inaccessible due to standing…"
-// image
-// "https://example.com/images/waterlog_farmgate.jpg"
-// amount
-// 5000
-// email
-// "report_user1@mail.com"
-// date
-// "2025-11-01"

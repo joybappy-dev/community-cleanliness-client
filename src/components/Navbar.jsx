@@ -49,12 +49,19 @@ const Navbar = () => {
       <li>
         <NavLink to="my-contribution">My Contribution</NavLink>
       </li>
+      {user && (
+        <>
+          <li>
+            <NavLink to="dashboard">Dashboard</NavLink>
+          </li>
+        </>
+      )}
     </>
   );
   return (
     <nav>
       {/* Top */}
-      <div className="px-4 py-3 bg-base-100 border-b border-base-300">
+      <div className="px-4 py-6 bg-base-100 border-b border-base-300">
         <div className="flex flex-row-reverse md:flex-row justify-between items-center max-w-7xl mx-auto">
           {/* menu icon */}
           <div
@@ -109,7 +116,7 @@ const Navbar = () => {
 
             <div>
               {user ? (
-                <div className="dropdown dropdown-end">
+                <div className="dropdown dropdown-end relative">
                   <div
                     tabIndex={0}
                     role="button"
@@ -128,15 +135,24 @@ const Navbar = () => {
 
                   <ul
                     tabIndex={0}
-                    className="menu dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow-xl border border-base-300"
+                    className="menu dropdown-content bg-base-100 rounded-sm z-1 mt-3 w-52 p-2 border border-base-300 absolute top-14"
                   >
                     <li className="menu-title">
                       <span className="text-xs truncate">{user?.email}</span>
                     </li>
+
                     <li>
+                      <Link to="/profile">Profile</Link>
+                    </li>
+                        
+                    <li>
+                      <Link to="/profile">Profile</Link>
+                    </li>
+
+                    <li className="mt-2">
                       <button
                         onClick={handleSignOut}
-                        className="text-error hover:bg-error/10 font-semibold"
+                        className="btn btn-error btn-outline w-full rounded-sm gap-2"
                       >
                         <CiLogout size={20} />
                         Logout
@@ -146,20 +162,13 @@ const Navbar = () => {
                 </div>
               ) : (
                 <Link to="/login">
-                  <button className="btn btn-primary btn-sm">Login</button>
+                  <Button>Login</Button>
                 </Link>
               )}
             </div>
           </div>
         </div>
       </div>
-
-      {/* Bottom Links */}
-      {/* <div className="shadow-sm hidden md:block px-4">
-        <ul className="max-w-7xl mx-auto flex gap-4 justify-center items-center py-2 font-semibold">
-          {links}
-        </ul>
-      </div> */}
 
       {/* Sidebar */}
       <aside>

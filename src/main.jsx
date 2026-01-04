@@ -14,24 +14,29 @@ createRoot(document.getElementById("root")).render(
     <Toaster
       position="bottom-left"
       toastOptions={{
-        // Define default options
-        className: "",
         duration: 3000,
-        removeDelay: 1000,
+        className: "bg-base-100 text-base-content",
         style: {
-          background: "#ffffff",
-          color: "#16a34a",
+          padding: "16px",
+          borderRadius: "0.5rem",
         },
 
-        // Default options for specific types
         success: {
-          duration: 3000,
+          className: "bg-success text-white",
           iconTheme: {
-            primary: "green",
+            primary: "#16a34a",
+            secondary: "white",
+          },
+        },
+
+        error: {
+          className: "bg-error text-white",
+          iconTheme: {
+            primary: "#dc2626",
             secondary: "white",
           },
         },
       }}
-    ></Toaster>
+    />
   </StrictMode>
 );

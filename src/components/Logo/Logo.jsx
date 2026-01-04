@@ -4,19 +4,12 @@ import { Link } from "react-router";
 
 const Logo = () => {
   return (
-    <>
-      {" "}
-      {/* Logo */}
-      <Link to="/">
-        <h2 className="text-xl md:text-2xl font-semibold flex justify-center flex-col items-center">
-          <span className="">
-            <PiPottedPlantDuotone size={30} />
-          </span>
-
-          <span>GreenCity</span>
-        </h2>
-      </Link>
-    </>
+    <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+      <PiPottedPlantDuotone size={32} className="text-primary" />
+      <h2 className="text-xl md:text-2xl font-bold text-base-content">
+        Green<span className="text-primary">City</span>
+      </h2>
+    </Link>
   );
 };
 
