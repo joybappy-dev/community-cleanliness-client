@@ -9,6 +9,7 @@ import My_Issue from "../pages/My_Issue";
 import MyContribution from "../pages/MyContribution";
 import IssueDetails from "../pages/IssueDetails";
 import PrivateRoute from "../components/PrivateRoute";
+import Errorpage from "../pages/Errorpage";
 
 const router = createBrowserRouter([
   {
@@ -67,11 +68,7 @@ const router = createBrowserRouter([
 
   {
     path: "*",
-    element: (
-      <p className="text-4xl font-bold flex justify-center items-center min-h-screen text-center">
-        404 <br /> Page Not Found
-      </p>
-    ),
+    Component: Errorpage,
   },
 ]);
 

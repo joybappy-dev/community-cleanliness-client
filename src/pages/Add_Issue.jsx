@@ -1,195 +1,186 @@
-import React, { use } from "react";
+import React, { use, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { FaArrowLeft, FaCloudUploadAlt, FaMapMarkerAlt } from "react-icons/fa";
 import AuthContext from "../components/AuthContext";
-import { formatDate } from "date-fns";
-import Swal from "sweetalert2";
+import toast from "react-hot-toast";
 
-const Add_Issue = () => {
+const AddIssue = () => {
   const { user } = use(AuthContext);
-  const today = formatDate(new Date(), "yy-MM-dd");
+  const navigate = useNavigate();
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleAddIssue = (e) => {
+  const handleAddIssue = async (e) => {
     e.preventDefault();
-    const title = e.target.title.value;
-    const category = e.target.category.value;
-    const location = e.target.location.value;
-    const amount = parseInt(e.target.amount.value);
-    const description = e.target.description.value;
-    const image = e.target.image.value;
-    const status = e.target.status.value;
-    const date = e.target.date.value;
-    const email = e.target.email.value;
-    const newIssue = {
-      title,
-      category,
-      location,
-      amount,
-      description,
-      image,
-      status,
-      date,
-      email,
+    setSubmitting(true);
+
+    const form = e.target;
+    const issueData = {
+      title: form.title.value,
+      category: form.category.value,
+      location: form.location.value,
+      description: form.description.value,
+      thumbnail: form.thumbnail.value,
+      email: user?.email,
+      userName: user?.displayName,
+      userPhoto: user?.photoURL,
+      status: "Pending",
+      postedAt: new Date().toISOString(),
     };
 
-    fetch("https://community-cleanliness-server-gold.vercel.app/add-issue", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-      },
-      body: JSON.stringify(newIssue),
-    })
-      .then((res) => res.json())
-      .then(() => {
-        Swal.fire({
-          title: "Your Issue Added Successfully",
-          icon: "success",
-        });
-        e.target.reset();
-      });
+    try {
+      const res = await fetch(
+        "https://community-cleanliness-server-gold.vercel.app/add-issue",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(issueData),
+        },
+      );
+      const data = await res.json();
+      if (data.insertedId) {
+        toast.success("Issue Reported Successfully!");
+        navigate("/all-issue");
+      }
+    } catch (error) {
+      toast.error("Failed to report issue");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div className="max-w-7xl mx-auto">
-      <div className="md:grid grid-cols-2 min-h-[calc(100vh-350px)] my-20">
-        <div className=" flex justify-center items-center">
-          <h2 className="text-3xl md:text-7xl font-bold text-center leading-snug">
-            Add <br /> Your Complaint To Fix It 🔜
-          </h2>
+    <div className="min-h-screen bg-base-200 flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-2xl bg-base-100 border border-base-300 rounded-sm shadow-sm p-6 md:p-10">
+        {/* Header - Matching Login Style */}
+        <div className="text-center mb-10">
+          <h1 className="text-3xl md:text-4xl font-bold">
+            Report New <span className="text-primary">Issue</span>
+          </h1>
+          <p className="text-base-content/70 mt-2">
+            Fill in the details to alert the community authorities
+          </p>
         </div>
-        <div className=" md:flex w-full mx-auto justify-center items-center my-10 px-4 ">
-          <form
-            onSubmit={handleAddIssue}
-            className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-2xl p-10 shadow-2xl bg-base-300"
-          >
-            {/* Title */}
-            <div className="flex flex-col">
-              <label className="label">Issue Title</label>
+
+        {/* User Context Strip (Optional but professional) */}
+        <div className="flex items-center gap-3 mb-8 p-3 bg-base-200/50 rounded-sm border border-dashed border-base-300">
+          <img
+            src={user?.photoURL}
+            alt=""
+            className="w-10 h-10 rounded-full border border-primary"
+          />
+          <div className="text-left">
+            <p className="text-xs font-bold opacity-60 uppercase">
+              Reporting as
+            </p>
+            <p className="text-sm font-semibold">
+              {user?.displayName || "Citizen"}
+            </p>
+          </div>
+        </div>
+
+        {/* Form - Matching Login Spacing */}
+        <form onSubmit={handleAddIssue} className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {/* Issue Title */}
+            <div>
+              <label className="label font-medium">Issue Title</label>
               <input
                 type="text"
-                className="input w-full"
-                placeholder="Enter Your Issue Title"
                 name="title"
+                className="input input-bordered w-full rounded-sm focus:outline-primary"
+                placeholder="Brief title of the problem"
                 required
               />
             </div>
 
             {/* Category */}
-            <div className="flex flex-col">
-              <label className="label">Category</label>
+            <div>
+              <label className="label font-medium">Category</label>
               <select
-                className="select w-full"
                 name="category"
-                defaultValue=""
+                className="select select-bordered w-full rounded-sm focus:outline-primary"
                 required
               >
-                <option disabled value="">
-                  Select Issue Category
-                </option>
                 <option value="Garbage">Garbage</option>
-                <option value="Illegal Construction">
-                  Illegal Construction
-                </option>
+                <option value="Waterlogging">Waterlogging</option>
+                <option value="Road Damage">Road Damage</option>
+                <option value="Public Safety">Public Safety</option>
                 <option value="Broken Public Property">
                   Broken Public Property
                 </option>
-                <option value="Road Damage">Road Damage</option>
+                <option value="Illegal Construction">
+                  Illegal Construction
+                </option>
               </select>
             </div>
+          </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Location */}
-            <div className="flex flex-col">
-              <label className="label">Location</label>
+            <div>
+              <label className="label font-medium flex items-center gap-2">
+                <FaMapMarkerAlt className="text-primary text-xs" /> Location
+              </label>
               <input
                 type="text"
-                className="input w-full"
-                placeholder="Enter Location"
                 name="location"
+                className="input input-bordered w-full rounded-sm focus:outline-primary"
+                placeholder="e.g. Mirpur, Dhaka"
                 required
               />
             </div>
 
-            {/* Amount */}
-            <div className="flex flex-col">
-              <label className="label">Amount</label>
+            {/* Image URL */}
+            <div>
+              <label className="label font-medium flex items-center gap-2">
+                <FaCloudUploadAlt className="text-primary text-xs" /> Image URL
+              </label>
               <input
                 type="text"
-                className="input w-full"
-                placeholder="Enter Amount"
-                name="amount"
+                name="thumbnail"
+                className="input input-bordered w-full rounded-sm focus:outline-primary"
+                placeholder="https://link-to-photo.com"
                 required
               />
             </div>
+          </div>
 
-            {/* Description (full width) */}
-            <div className="flex flex-col md:col-span-2">
-              <label className="label">Description</label>
-              <input
-                type="text"
-                className="input w-full"
-                placeholder="Enter Description"
-                name="description"
-                required
-              />
-            </div>
+          {/* Description */}
+          <div>
+            <label className="label font-medium">Description</label>
+            <textarea
+              name="description"
+              rows="4"
+              className="textarea textarea-bordered w-full rounded-sm focus:outline-primary text-base"
+              placeholder="Provide more details about the issue..."
+              required
+            ></textarea>
+          </div>
 
-            {/* Image */}
-            <div className="flex flex-col md:col-span-2">
-              <label className="label">Image</label>
-              <input
-                type="text"
-                className="input w-full"
-                placeholder="Enter Image URL"
-                name="image"
-                required
-              />
-            </div>
+          {/* Submit Button - Matching Login Button Style */}
+          <div className="pt-4">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="btn btn-primary w-full rounded-sm text-lg text-white"
+            >
+              {submitting ? "Submitting Report..." : "Submit Report"}
+            </button>
+          </div>
+        </form>
 
-            {/* Status */}
-            <div className="flex flex-col">
-              <label className="label">Status</label>
-              <input
-                defaultValue="On Going"
-                readOnly
-                type="text"
-                className="input w-full"
-                name="status"
-                required
-              />
-            </div>
-
-            {/* Date */}
-            <div className="flex flex-col">
-              <label className="label">Date</label>
-              <input
-                defaultValue={today}
-                readOnly
-                type="text"
-                className="input w-full"
-                name="date"
-                required
-              />
-            </div>
-
-            {/* Email */}
-            <div className="flex flex-col md:col-span-2">
-              <label className="label">Email</label>
-              <input
-                defaultValue={user?.email}
-                readOnly
-                type="email"
-                className="input w-full"
-                name="email"
-                required
-              />
-            </div>
-
-            <div className="md:col-span-2">
-              <button className="btn btn-primary mt-4 w-full">Submit</button>
-            </div>
-          </form>
+        {/* Footer Links */}
+        <div className="text-center mt-8 pt-6 border-t border-base-200">
+          <Link
+            to="/"
+            className="btn btn-link btn-sm opacity-60 no-underline hover:no-underline flex items-center justify-center gap-2"
+          >
+            <FaArrowLeft size={12} /> Back to Dashboard
+          </Link>
         </div>
       </div>
     </div>
   );
 };
 
-export default Add_Issue;
+export default AddIssue;

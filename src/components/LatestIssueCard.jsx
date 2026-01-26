@@ -1,17 +1,30 @@
 import React from "react";
 import { Link } from "react-router";
 import { MdLocationOn, MdCalendarToday, MdCategory } from "react-icons/md";
-import Button from "./Button/Button";
 
 const LatestIssueCard = ({ issue }) => {
-  const { description, location, title, category, date, image, _id, status } =
-    issue;
+  const {
+    title,
+    description = "No description",
+    category,
+    location,
+    thumbnail,
+    postedAt,
+    _id,
+    status = "pending",
+  } = issue;
 
+  // Format date
+  const date = new Date(postedAt).toLocaleDateString("en-GB");
+
+  // Status color mapping
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
       case "resolved":
+      case "ended":
         return "badge-success";
       case "in progress":
+      case "on going":
         return "badge-warning";
       case "pending":
         return "badge-error";
@@ -20,23 +33,24 @@ const LatestIssueCard = ({ issue }) => {
     }
   };
 
+  // Capitalize status for display
+  const displayStatus = status.charAt(0).toUpperCase() + status.slice(1);
+
   return (
     <div className="card bg-base-200 shadow-sm hover:shadow-xl transition-shadow duration-300 h-full flex flex-col rounded-sm border border-base-300">
       {/* Image */}
       <figure className="h-48 w-full overflow-hidden rounded-t-lg relative">
         <img
-          src={image}
+          src={thumbnail || "https://via.placeholder.com/400x200?text=No+Image"}
           alt={title}
           className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
         />
         {status && (
           <div className="absolute top-3 right-3">
             <span
-              className={`badge ${getStatusColor(
-                status
-              )} text-white font-semibold`}
+              className={`badge ${getStatusColor(status)} text-white font-semibold`}
             >
-              {status}
+              {displayStatus}
             </span>
           </div>
         )}
@@ -51,7 +65,7 @@ const LatestIssueCard = ({ issue }) => {
 
         {/* Description */}
         <p className="text-sm text-base-content/70 mt-2 line-clamp-3 flex-grow">
-          {description || "ldfjlsdfjlsadjflsdjlds"}
+          {description}
         </p>
 
         {/* Meta Info */}
@@ -59,9 +73,7 @@ const LatestIssueCard = ({ issue }) => {
           {/* Category */}
           <div className="flex items-center gap-2 text-sm">
             <MdCategory className="text-primary" size={16} />
-            <span className="badge badge-primary badge-outline">
-              {category}
-            </span>
+            <span className="badge badge-primary badge-outline">{category}</span>
           </div>
 
           {/* Location & Date */}
@@ -77,11 +89,9 @@ const LatestIssueCard = ({ issue }) => {
           </div>
         </div>
 
-        {/* Button */}
+        {/* View Details Button */}
         <Link to={`/issue-details/${_id}`} className="mt-4">
-          <button className="btn btn-primary w-full rounded-sm">
-            View Details
-          </button>
+          <button className="btn btn-primary w-full rounded-sm">View Details</button>
         </Link>
       </div>
     </div>

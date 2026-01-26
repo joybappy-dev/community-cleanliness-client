@@ -38,6 +38,7 @@ const IssueDetails = () => {
       .then((res) => res.json())
       .then((data) => {
         setIssue(data);
+        console.log(data);
         setLoading(false);
       });
   }, [id]);
@@ -94,7 +95,7 @@ const IssueDetails = () => {
 
   const handleModalSubmit = (e) => {
     e.preventDefault();
-
+    console.log("clicked");
     const formData = {
       title: e.target.title.value,
       category: e.target.category.value,
@@ -295,7 +296,7 @@ const IssueDetails = () => {
             <h3 className="text-xl font-bold mb-3">Support This Issue</h3>
             <p className="mb-4 text-sm">
               Your contribution helps resolve community issues faster
-            </p>  
+            </p>
             <button
               onClick={() => modalRef.current.showModal()}
               className="btn btn-primary w-full"
@@ -333,158 +334,136 @@ const IssueDetails = () => {
       </div>
 
       {/* Contribution Modal */}
+      {/* Contribution Modal */}
       <dialog ref={modalRef} className="modal">
-        <div className="modal-box max-w-2xl bg-base-100">
+        <form
+          method="dialog"
+          onSubmit={handleModalSubmit}
+          className="modal-box max-w-2xl bg-base-100"
+        >
           <h3 className="font-bold text-2xl mb-6 text-base-content">
             Make a Contribution
           </h3>
 
-          <div onSubmit={handleModalSubmit}>
-            <div className="space-y-4">
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="md:col-span-2">
-                  <label className="label">
-                    <span className="label-text">Issue Title</span>
-                  </label>
-                  <input
-                    type="text"
-                    className="input input-bordered w-full"
-                    name="title"
-                    defaultValue={title}
-                    readOnly
-                  />
-                </div>
-
-                <div>
-                  <label className="label">
-                    <span className="label-text">Your Name *</span>
-                  </label>
-                  <input
-                    type="text"
-                    className="input input-bordered w-full"
-                    name="contributorName"
-                    placeholder="Enter your name"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="label">
-                    <span className="label-text">Amount ($) *</span>
-                  </label>
-                  <input
-                    type="number"
-                    className="input input-bordered w-full"
-                    name="amount"
-                    placeholder="Enter amount"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="label">
-                    <span className="label-text">Phone *</span>
-                  </label>
-                  <input
-                    type="tel"
-                    className="input input-bordered w-full"
-                    name="phone"
-                    placeholder="Enter phone number"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="label">
-                    <span className="label-text">Category *</span>
-                  </label>
-                  <select
-                    className="select select-bordered w-full"
-                    name="category"
-                    required
-                    r
-                    defaultValue={issue?.category}
-                  >
-                    <option value="">Select category</option>
-                    <option value="Garbage">Garbage</option>
-                    <option value="Illegal Construction">
-                      Illegal Construction
-                    </option>
-                    <option value="Broken Public Property">
-                      Broken Public Property
-                    </option>
-                    <option value="Road Damage">Road Damage</option>
-                  </select>
-                </div>
-
-                <div className="md:col-span-2">
-                  <label className="label">
-                    <span className="label-text">Address *</span>
-                  </label>
-                  <input
-                    type="text"
-                    className="input input-bordered w-full"
-                    name="address"
-                    placeholder="Enter your address"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="label">
-                    <span className="label-text">Date</span>
-                  </label>
-                  <input
-                    type="text"
-                    className="input input-bordered w-full"
-                    name="date"
-                    defaultValue={today}
-                    readOnly
-                  />
-                </div>
-
-                <div>
-                  <label className="label">
-                    <span className="label-text">Email</span>
-                  </label>
-                  <input
-                    type="email"
-                    className="input input-bordered w-full"
-                    name="email"
-                    defaultValue={user?.email}
-                    readOnly
-                  />
-                </div>
-
-                <div className="md:col-span-2">
-                  <label className="label">
-                    <span className="label-text">Additional Information</span>
-                  </label>
-                  <textarea
-                    className="textarea textarea-bordered w-full"
-                    name="additional"
-                    rows="3"
-                    placeholder="Any additional notes..."
-                  ></textarea>
-                </div>
+          <div className="space-y-4">
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="md:col-span-2">
+                <label className="label">Issue Title</label>
+                <input
+                  type="text"
+                  className="input input-bordered w-full"
+                  name="title"
+                  defaultValue={title}
+                  readOnly
+                />
               </div>
 
-              <div className="flex gap-3 justify-end mt-6">
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  onClick={() => modalRef.current.close()}
+              <div>
+                <label className="label">Your Name *</label>
+                <input
+                  type="text"
+                  className="input input-bordered w-full"
+                  name="contributorName"
+                  defaultValue={user?.displayName}
+                  readOnly
+                />
+              </div>
+
+              <div>
+                <label className="label">Amount ($) *</label>
+                <input
+                  type="number"
+                  className="input input-bordered w-full"
+                  name="amount"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="label">Phone *</label>
+                <input
+                  type="tel"
+                  className="input input-bordered w-full"
+                  name="phone"
+                />
+              </div>
+
+              <div>
+                <label className="label">Category *</label>
+                <select
+                  className="select select-bordered w-full"
+                  name="category"
+                  defaultValue={issue?.category}
+                  required
                 >
-                  Cancel
-                </button>
-                <button type="submit" className="btn btn-primary">
-                  Submit Contribution
-                </button>
+                  <option value="Garbage">Garbage</option>
+                  <option value="Illegal Construction">
+                    Illegal Construction
+                  </option>
+                  <option value="Broken Public Property">
+                    Broken Public Property
+                  </option>
+                  <option value="Road Damage">Road Damage</option>
+                </select>
+              </div>
+
+              <div className="md:col-span-2">
+                <label className="label">Address *</label>
+                <input
+                  type="text"
+                  className="input input-bordered w-full"
+                  name="address"
+                />
+              </div>
+
+              <div>
+                <label className="label">Date</label>
+                <input
+                  type="text"
+                  className="input input-bordered w-full"
+                  name="date"
+                  defaultValue={today}
+                  readOnly
+                />
+              </div>
+
+              <div>
+                <label className="label">Email</label>
+                <input
+                  type="email"
+                  className="input input-bordered w-full"
+                  name="email"
+                  defaultValue={user?.email}
+                  readOnly
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <label className="label">Additional Information</label>
+                <textarea
+                  className="textarea textarea-bordered w-full"
+                  name="additional"
+                  rows="3"
+                ></textarea>
               </div>
             </div>
+
+            <div className="flex justify-end gap-3 mt-6">
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => modalRef.current.close()}
+              >
+                Cancel
+              </button>
+              <button type="submit" className="btn btn-primary">
+                Submit Contribution
+              </button>
+            </div>
           </div>
-        </div>
-        <div method="dialog" className="modal-backdrop">
+        </form>
+
+        <div className="modal-backdrop">
           <button onClick={() => modalRef.current.close()}>close</button>
         </div>
       </dialog>
