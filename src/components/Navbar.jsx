@@ -141,13 +141,13 @@ const Navbar = () => {
                       <span className="text-xs truncate">{user?.email}</span>
                     </li>
 
-                    <li>
+                    {/* <li>
                       <Link to="/profile">Profile</Link>
-                    </li>
+                    </li> */}
                         
-                    <li>
+                    {/* <li>
                       <Link to="/profile">Profile</Link>
-                    </li>
+                    </li> */}
 
                     <li className="mt-2">
                       <button

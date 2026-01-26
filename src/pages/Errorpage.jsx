@@ -6,10 +6,10 @@ const Errorpage = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen">
-      <Navbar></Navbar>
+    <div className="min-h-screen flex justify-center items-center">
+      {/* <Navbar></Navbar> */}
 
-      <section className="relative bg-base-200 overflow-hidden flex items-center justify-center py-16 min-h-[calc(100vh-100px)]">
+      <section className="relative bg-base-200 overflow-hidden flex items-center justify-center py-16 ">
         {/* Animated Background Elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-20 left-10 text-primary/5 animate-pulse">
